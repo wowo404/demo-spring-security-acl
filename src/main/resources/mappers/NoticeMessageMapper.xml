@@ -1,0 +1,20 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.liu.mapper.NoticeMessageMapper">
+    <select id="findAll" resultType="org.liu.pojo.NoticeMessage">
+        select * from system_message;
+    </select>
+
+    <select id="findById" resultType="org.liu.pojo.NoticeMessage">
+        select * from system_message where id=#{id};
+    </select>
+
+    <insert id="save" parameterType="org.liu.pojo.NoticeMessage">
+        insert into system_message (id,content) values (#{id},#{content});
+    </insert>
+
+    <update id="update" parameterType="org.liu.pojo.NoticeMessage">
+        update system_message set content = #{content} where id=#{id};
+    </update>
+</mapper>
